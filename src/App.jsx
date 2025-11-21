@@ -1,4 +1,4 @@
-import { usePage } from "./layout/PageContext";
+import { Routes, Route } from "react-router";
 
 import Register from "./auth/Register";
 import Login from "./auth/Login";
@@ -11,11 +11,17 @@ import Error404 from "./Error404.jsx";
  * account will be able to upload and manage their own activities.
  */
 export default function App() {
-  const { page } = usePage();
+  return (
+    <Routes>
+      <Route element={<Layout />}>
+        <Route index element={<Activities />} />
+        <Route path="/activity" element={<Activities /: id />} />
+        <Route path="/register" element={<Register />} />
+        <Route path="/login" element={<LogIn />} />
+      </Route>
+    </Routes>
+  )
 
-  if (page === "register") return <Register />;
-  if (page === "login") return <Login />;
-  if (page === "activities") return <ActivitiesPage />;
+  //activities/:id uses id as dynamic segment so it can be grabbed from api
 
-  return <Error404 />;
 }
