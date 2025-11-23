@@ -1,5 +1,6 @@
 import { NavLink } from "react-router";
-import { useAuth } from "./auth/AuthContext";
+import { useAuth } from "../auth/AuthContext";
+
 
 /** Navbar with site navigation links */
 export default function Navbar() {
@@ -10,7 +11,7 @@ export default function Navbar() {
       <nav>
         <NavLink to="/">Activities</NavLink>
         {token ? (
-          <NavLink to="/logout">Log out</NavLink>
+          <NavLink to="/" onClick={logout}>Log out</NavLink>
         ) : (
           <>
             <NavLink to="/register">Register</NavLink>

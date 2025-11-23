@@ -2,7 +2,12 @@ import { useState } from "react";
 import { deleteActivity } from "../api/activities";
 import { useAuth } from "../auth/AuthContext";
 
-export default function ActivityList({ activities, syncActivities }) {
+export default function ActivityList({ activities = [], syncActivities }) {
+
+  console.log("activities:", activities);
+  activities.forEach((a, i) => console.log(`item ${i}:`, a));
+
+
   return (
     <ul>
       {activities.map((activity) => (
