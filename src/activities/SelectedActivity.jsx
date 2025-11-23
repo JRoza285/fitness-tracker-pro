@@ -1,27 +1,32 @@
 
 import { useState, useEffect } from "react";
-import { useParams } from "react-router-dom";
-import { deleteActivity, fetchActivityById } from "../api/activities";
+import { useParams } from "react-router";
+import { deleteActivity, getActivities } from "../api/activities";
 import { useAuth } from "../auth/AuthContext";
 
 export default function SelectedActivity({ syncActivities }) {
-  const { id } = useParams(); // Get activity ID from the URL
+  const { id } = useParams(); // Get activity ID from URL
   const { token } = useAuth();
 
-  const [activity, setActivity] = useState(null); // Fetched activity
-  const [loading, setLoading] = useState(true);   // Loading state
-  const [error, setError] = useState(null);       // Error state
+  const [activity, setActivity] = useState(null);
+  const [loading, setLoading] = useState(true);
+  const [error, setError] = useState(null);
 
+  // Fetch all activities, then find the one with matching ID
   useEffect(() => {
     async function loadActivity() {
       setLoading(true);
       setError(null);
-
       try {
-        const data = await fetchActivityById(id); // Backend fetch
-        setActivity(data);
+        const activities = await getActivities(); // fetch all
+        const found = activities.find(a => String(a.id) === id);
+        if (!found) {
+          setError("Activity not found");
+        } else {
+          setActivity(found);
+        }
       } catch (err) {
-        setError(err.message || "Failed to load activity");
+        setError(err.message || "Failed to load activities");
       } finally {
         setLoading(false);
       }

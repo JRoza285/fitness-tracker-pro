@@ -6,11 +6,13 @@ export async function getActivities() {
     const response = await fetch(API + "/activities");
     const result = await response.json();
     return result;
+   
   } catch (e) {
     console.error(e);
     return [];
   }
 }
+
 
 /**
  * Sends a new activity to the API to be created.
@@ -55,3 +57,6 @@ export async function deleteActivity(token, id) {
     throw Error(result.message);
   }
 }
+
+//allows activities to be fetched by id
+
